@@ -6,9 +6,14 @@ const { convert } = require("../src/converter");
 
 const cases = [
   {
-    name: "product detail image diagnosis keeps guard",
-    input: "/c 상품 업로드는 됐는데 상세페이지에 이미지가 안 붙어. 배포하지 말고 원인만 찾아줘.",
-    compact: "diag product.detail.img upload_ok img_missing root_cause no_deploy ko"
+    name: "everyday spending diagnosis stays understandable",
+    input: "/c 이번 달 카드 내역을 봤는데 배달비가 너무 많이 나온 것 같아. 어디서 돈이 샜는지 원인만 찾아줘.",
+    compact: "diag personal.spending root_cause find_money_leak high_spend ko"
+  },
+  {
+    name: "everyday travel plan comparison stays understandable",
+    input: "/c 제주도 2박 3일 일정 A랑 B 중 뭐가 더 여유로운지 비교해줘.",
+    compact: "compare travel.plan travel_plan choose_relaxed_plan ko"
   },
   {
     name: "referential Spark question keeps referent",

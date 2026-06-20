@@ -54,6 +54,12 @@ function detectTarget(text) {
   if (/(상품|product).*(상세|detail).*(이미지|image|img)|상세페이지.*이미지|detail.*img/i.test(value)) {
     return "product.detail.img";
   }
+  if (/(카드|영수증|지출|돈|배달비|생활비|receipt|spending|expense|card)/i.test(value)) {
+    return "personal.spending";
+  }
+  if (/(여행|일정|휴가|제주|trip|travel|itinerary|vacation)/i.test(value)) {
+    return "travel.plan";
+  }
   if (/(context virtualization|state compaction|answer state|컨텍스트|가상화|진행상황|메모|창고|짐)/i.test(value)) {
     return "compact.input.compaction";
   }
@@ -72,6 +78,10 @@ function detectPredicates(text, task) {
   if (/(상품|product).*(업로드|upload).*(됐|ok|success)/i.test(value)) predicates.push("upload_ok");
   if (/(상세|detail).*(이미지|image|img).*(안\s*붙|missing|not attached|없)/i.test(value)) predicates.push("img_missing");
   if (/(원인|root cause|cause)/i.test(value)) predicates.push("root_cause");
+  if (/(카드|영수증|지출|돈|배달비|생활비|receipt|spending|expense|card)/i.test(value)) predicates.push("find_money_leak");
+  if (/(많이\s*썼|많이\s*나온|샜|high spend|overspend|over budget)/i.test(value)) predicates.push("high_spend");
+  if (/(여행|일정|휴가|제주|trip|travel|itinerary|vacation)/i.test(value)) predicates.push("travel_plan");
+  if (/(여유|느긋|빡빡|relaxed|too tight|less rushed)/i.test(value)) predicates.push("choose_relaxed_plan");
 
   if (/(이걸|이거|그걸|그거|위에|방금|previous|above|this|that)/i.test(value) &&
       /(spark|스파크)/i.test(value) &&

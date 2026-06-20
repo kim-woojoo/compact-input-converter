@@ -62,3 +62,16 @@ Compact durable state.
 ```
 
 If a prompt contains a long log or contract, the instruction can be compacted, but the data itself must either be preserved or moved into a readable capsule.
+
+Everyday version:
+
+```text
+Shorten the request:
+  "Find where my spending leaked this month."
+
+Keep large material outside the prompt:
+  card statements, receipts, meeting notes, or travel plans
+
+Keep progress as a small memo:
+  "checked food delivery, next compare groceries"
+```

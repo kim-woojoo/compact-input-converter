@@ -23,13 +23,13 @@ npm test
 Try the CLI:
 
 ```bash
-node bin/compact-input.js '/c 상품 업로드는 됐는데 상세페이지에 이미지가 안 붙어. 배포하지 말고 원인만 찾아줘.'
+node bin/compact-input.js '/c 이번 달 카드 내역을 봤는데 배달비가 너무 많이 나온 것 같아. 어디서 돈이 샜는지 원인만 찾아줘.'
 ```
 
 Output:
 
 ```text
-diag product.detail.img upload_ok img_missing root_cause no_deploy ko
+diag personal.spending root_cause find_money_leak high_spend ko
 ```
 
 JSON receipt:
@@ -49,14 +49,14 @@ Then:
 ```bash
 curl -fsS \
   -H 'content-type: text/plain; charset=utf-8' \
-  --data-binary '/c 이걸 뒤에서 spark가 처리해주는거야?' \
+  --data-binary '/c 제주도 2박 3일 일정 A랑 B 중 뭐가 더 여유로운지 비교해줘.' \
   http://127.0.0.1:8765/convert.txt
 ```
 
 Output:
 
 ```text
-ask compact.input.converter whether_spark_handles_referenced_strategy_behind_scenes ko
+compare travel.plan travel_plan choose_relaxed_plan ko
 ```
 
 ## Public Contract
@@ -143,6 +143,19 @@ In everyday language:
 Say the instruction shortly.
 Put large materials in a warehouse.
 Leave the next step as one small memo.
+```
+
+Everyday examples:
+
+```text
+/c 이번 달 카드 내역에서 어디로 돈이 많이 샜는지 찾아줘.
+-> diag personal.spending find_money_leak high_spend ko
+
+/c 제주도 2박 3일 일정 A랑 B 중 뭐가 더 여유로운지 비교해줘.
+-> compare travel.plan travel_plan choose_relaxed_plan ko
+
+/c 긴 회의 내용을 다음 할 일만 메모 한 장으로 줄여줘.
+-> write compact.input.compaction write_short_reply ko
 ```
 
 See [docs/architecture.md](docs/architecture.md).
