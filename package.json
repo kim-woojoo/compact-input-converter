@@ -1,0 +1,34 @@
+{
+  "name": "compact-input-converter",
+  "version": "0.1.0",
+  "description": "Token-aware user input compressor for turning natural prompts into compact task prompts before submission.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "compact-input": "./bin/compact-input.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node test/check.js",
+    "test": "node test/check.js",
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "prompt",
+    "token",
+    "compression",
+    "cli",
+    "converter",
+    "llm"
+  ]
+}
